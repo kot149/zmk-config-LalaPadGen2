@@ -96,6 +96,7 @@
 &zip_temp_layer {
     require-prior-idle-ms = <200>;
     excluded-positions = <
+        11 12 13 // S D F
         16 17 18 19 // J K L ;
         20 29 30 // Z / Ctrl
         43 44 45 46 // Left directional switch
@@ -236,6 +237,18 @@
             bindings = <&kp CARET>;
             key-positions = <10 11>;
             layers = <NUMPAD_AND_ARROWS>;
+        };
+
+        left_middle_click {
+            bindings = <&mkp MCLK>;
+            key-positions = <12 13>;
+            layers = <MOUSE>;
+        };
+
+        left_shift_middle_click {
+            bindings = <&mkp_with_mod LEFT_SHIFT MCLK>;
+            key-positions = <11 12>;
+            layers = <MOUSE>;
         };
 
         middle_click {
@@ -842,7 +855,7 @@
             display-name = "Mouse";
             bindings = <
 &trans  &trans  &trans  &trans   &trans                  &trans  &trans    &trans                                  &trans  &trans
-&trans  &trans  &trans  &trans  &trans                  &trans  &mkp MB1  &td_rclick_close_tab_mouse_gesture 0 0  &kp_exit_AML L  &mo EXTRA_FINCTIONS
+&trans  &trans  &td_rclick_close_tab_mouse_gesture 0 0  &mkp MB1  &trans                  &trans  &mkp MB1  &td_rclick_close_tab_mouse_gesture 0 0  &kp_exit_AML L  &mo EXTRA_FINCTIONS
 &trans  &trans  &trans  &trans   &trans                  &trans  &trans    &trans                                  &trans  &trans
 &trans  &trans  &trans  &trans   &trans  &trans  &trans  &trans  &trans    &trans                                  &trans  &trans
         &trans  &trans  &trans  &trans   &trans  &trans  &trans  &trans  &trans  &trans
