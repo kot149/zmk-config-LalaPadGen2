@@ -179,7 +179,7 @@
 };
 
 &zip_scroll_snap {
-    require-n-samples = <8>;
+    require-n-samples = <4>;
     immediate-snap-threshold = <750>;
     lock-duration-ms = <175>;
     lock-for-next-n-events = <8>;
