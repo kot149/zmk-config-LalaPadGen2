@@ -781,7 +781,7 @@
 &kp LCTRL                         &kp LEFT_WIN      &kp LEFT_ALT  &ime_switch   &lt FUNCTIONS_AND_SYMBOLS SPACE  &lt NAV TAB  &mt LEFT_SHIFT BACKSPACE  &lt NAV BACKSPACE  &lt NUMPAD_AND_ARROWS ENTER  &mo CONFIGURATION  &none  &lt EXTRA_FINCTIONS ESCAPE
                                   &mkp LCLK  &kp LA(RIGHT)  &qmsc MOVE_Y(-120)  &kp LA(LEFT)  &qmsc MOVE_Y(120)  &qmsc MOVE_Y(120)  &kp LG(LC(LEFT))  &qmsc MOVE_Y(-120)  &kp LG(LC(RIGHT))  &mkp RCLK
 &mkp LCLK                         &mkp RCLK         &mkp MCLK                                                                                                                                                                   &mkp LCLK               &mkp RCLK            &mkp MCLK
-&mkp MB4                          &mkp MB5          &kp LG(TAB)   &none                          &kp LCTRL                                                                    &kp LG(LC(LEFT))         &kp LG(LC(RIGHT))        &kp LG(TAB)             &none                &kp LCTRL
+&mkp MB4                          &mkp MB5          &kp LG(TAB)   &kp ESCAPE                     &kp LCTRL                                                                    &kp LG(LC(LEFT))         &kp LG(LC(RIGHT))        &kp LG(TAB)             &kp ESCAPE           &kp LCTRL
             >;
         };
 
