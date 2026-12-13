@@ -191,6 +191,7 @@
             &zip_dynamic_scroll_scaler
             &zip_temp_layer MOUSE 10000
             &zip_scroll_snap
+            &browser_swipe
             &zip_mouse_gesture
             &zip_inertia
             // &zip_report_rate_limit 15
@@ -206,6 +207,7 @@
                 &zip_dynamic_scroll_scaler
                 &zip_temp_layer MOUSE 10000
                 &zip_scroll_snap
+                &browser_swipe_slow
                 &zip_mouse_gesture
                 &zip_inertia
                 // &zip_report_rate_limit 15

@@ -18,7 +18,29 @@
 // #include <layout_shift.dtsi>
 #include <layout_shift_kp_override.dtsi>
 
+// IQS9151 horizontal wheel deltas have the opposite sign to finger movement.
+#define BROWSER_SWIPE \
+    compatible = "zmk,input-processor-mouse-gesture"; \
+    #input-processor-cells = <0>; \
+    always-active; \
+    enable-eager-mode; \
+    suppress-movement; \
+    event-code-x = <INPUT_REL_HWHEEL>; \
+    event-code-y = <INPUT_REL_Z>; \
+    gesture-cooldown-ms = <500>; \
+    back { pattern = <GESTURE_RIGHT>; bindings = <&mkp MB4>; }; \
+    forward { pattern = <GESTURE_LEFT>; bindings = <&mkp MB5>; };
+
 / {
+    browser_swipe: browser_swipe {
+        stroke-size = <68>;
+        BROWSER_SWIPE
+    };
+    browser_swipe_slow: browser_swipe_slow {
+        stroke-size = <20>;
+        BROWSER_SWIPE
+    };
+
     behaviors {
         tog_ls_jis: tog_ls_jis {
             compatible = "zmk,behavior-layout-shift-toggle";
