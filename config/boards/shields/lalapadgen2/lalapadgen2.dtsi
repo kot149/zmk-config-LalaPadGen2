@@ -29,6 +29,8 @@
 #define POS_TP_PINCH_R 67
 
 #define MOUSE 6
+#define TOUCH_R 10
+#define TOUCH_L 11
 
 / {
     chosen {
@@ -89,6 +91,22 @@
             compatible = "zmk,behavior-trackpad-to-pos";
             #binding-cells = <1>;
         };
+    };
+
+    trackpad_touch_R: trackpad_touch_R {
+        compatible = "zmk,input-processor-behaviors";
+        #input-processor-cells = <0>;
+        type = <INPUT_EV_KEY>;
+        codes = <INPUT_BTN_TOUCH>;
+        bindings = <&mo TOUCH_R>;
+    };
+
+    trackpad_touch_L: trackpad_touch_L {
+        compatible = "zmk,input-processor-behaviors";
+        #input-processor-cells = <0>;
+        type = <INPUT_EV_KEY>;
+        codes = <INPUT_BTN_TOUCH>;
+        bindings = <&mo TOUCH_L>;
     };
 
     trackpad_key_behaviors_R: trackpad_key_behaviors_R {
@@ -165,6 +183,7 @@
         status = "disabled";
         device = <&trackpad_split_R>;
         input-processors = <
+            &trackpad_touch_R
             &trackpad_key_behaviors_R
             &zip_xy_scaler 1 5
             &zip_scroll_scaler 1 12
@@ -179,6 +198,7 @@
         lowspeedmode {
             layers = <1>,<2>;
             input-processors =  <
+                &trackpad_touch_R
                 &trackpad_key_behaviors_R
                 &zip_xy_scaler 1 15
                 &zip_scroll_scaler 1 40
@@ -197,6 +217,7 @@
         status = "disabled";
         device = <&trackpad_split_L>;
         input-processors = <
+            &trackpad_touch_L
             &trackpad_key_behaviors_L
             &zip_xy_scaler 1 5
             &zip_scroll_scaler 1 12
@@ -211,6 +232,7 @@
         lowspeedmode {
             layers = <1>,<2>;
             input-processors =  <
+                &trackpad_touch_L
                 &trackpad_key_behaviors_L
                 &zip_xy_scaler 1 15
                 &zip_scroll_scaler 1 40

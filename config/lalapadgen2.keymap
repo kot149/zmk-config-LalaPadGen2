@@ -1,3 +1,4 @@
+#define ZMK_POINTING_DEFAULT_MOVE_VAL 750
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 1000
 
 #include <input/processors.dtsi>
@@ -103,6 +104,15 @@
 };
 
 &mkp_input_listener { input-processors = <&zip_temp_layer MOUSE 10000>; };
+
+// Stop held switch movement as soon as both pads are released.
+&mmv_input_listener {
+    input-processors = <&zip_xy_scaler 0 1>;
+    touching {
+        layers = <TOUCH_R TOUCH_L>;
+        input-processors = <&zip_xy_scaler 1 1>;
+    };
+};
 
 &zip_mouse_gesture {
     stroke-size = <150>;
@@ -878,6 +888,27 @@
 &trans                 &trans  &trans                                                                   &trans        &trans        &trans
 &trans                 &trans  &trans  &trans  &trans                       &trans        &trans        &trans        &trans        &trans
             >;
+        };
+
+// Independent layers keep movement enabled while either pad is touched.
+#define TOUCH_BINDINGS \
+    &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans \
+    &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans \
+    &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans \
+    &trans &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans &trans \
+    &trans &mmv MOVE_RIGHT &mmv MOVE_DOWN &mmv MOVE_LEFT &mmv MOVE_UP \
+    &mmv MOVE_UP &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_RIGHT &trans \
+    &trans &trans &trans  &trans &trans &trans \
+    &trans &trans &trans &trans &trans  &trans &trans &trans &trans &trans
+
+        TOUCH_R {
+            display-name = "Right Touch";
+            bindings = <TOUCH_BINDINGS>;
+        };
+
+        TOUCH_L {
+            display-name = "Left Touch";
+            bindings = <TOUCH_BINDINGS>;
         };
     };
 };
